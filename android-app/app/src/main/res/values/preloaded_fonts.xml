@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /preloaded_fonts.xml                                                  *
+ * Purpose: Lists downloadable fonts to prefetch for Android UI rendering.     *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->                                                                             
+
+<resources>
+  <array name="preloaded_fonts" translatable="false">
+    <item>@font/aref_ruqaa</item>
+    <item>@font/berkshire_swash</item>
+    <item>@font/cormorant_upright_bold</item>
+  </array>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /strings.xml                                                          *
+ * Purpose: Centralizes user-facing native Android strings and accessibility   *
+ *          labels.                                                            *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->                                                                             
+
+<resources>
+  <string name="app_name">PunctuOwlity</string>
+  <string name="my_account">My Account</string>
+  <string name="my_account_settings">My Account / Settings</string>
+  <string name="log_out">Log out</string>
+  <string name="save_changes">Save Changes</string>
+  <string name="sms_reminders">SMS reminders</string>
+  <string name="first_name">First Name</string>
+  <string name="last_name">Last Name</string>
+  <string name="email_address">Email Address</string>
+  <string name="phone_optional">Phone Number (optional)</string>
+  <string name="username">Username</string>
+  <string name="password">Password</string>
+  <string name="confirm_password">Confirm Password</string>
+  <string name="create_account">Create an Account</string>
+  <string name="sign_up">Sign Up</string>
+  <string name="choose_date">Choose date</string>
+  <string name="choose_time">Choose time</string>
+  <string name="error_required_signup_fields">Complete all required fields</string>
+  <string name="error_required_account_fields">Complete all required account information</string>
+  <string name="error_invalid_email">Enter a valid email address</string>
+  <string name="error_invalid_optional_phone">Enter a valid phone number or leave it blank</string>
+  <string name="error_invalid_phone">Enter a valid phone number</string>
+  <string name="error_passwords_do_not_match">Passwords do not match</string>
+  <string name="error_username_in_use">That username is already in use</string>
+  <string name="account_created">Account created successfully</string>
+  <string name="error_login_required">Username and password are required</string>
+  <string name="error_invalid_login">Invalid username or password</string>
+  <string name="sms_phone_required">Add a phone number in My Account before enabling SMS reminders.</string>
+  <string name="error_account_update">Unable to update account. That username or email may already be used.</string>
+  <string name="account_updated">Account updated</string>
+  <string name="sms_prompt">Thanks for joining PunctuOwlity. Before you continue on to the app, PunctuOwlity would like to send you SMS alerts for upcoming events. Do you want to receive SMS alerts?</string>
+  <string name="allow_sms">Allow SMS Notifications</string>
+  <string name="no_thanks">No, thanks</string>
+  <string name="go_back">Go back</string>
+  <string name="open_menu">Open menu</string>
+  <string name="event_not_found">Event not found</string>
+  <string name="event_fields_required">All fields are required</string>
+  <string name="event_date_time_format_error">Use MM/DD/YYYY for the date and a time such as 1:30 PM</string>
+  <string name="reminder_future_required">Reminder time must be in the future</string>
+  <string name="event_save_failed">Unable to save event</string>
+  <string name="reminder_schedule_failed">Event saved, but the reminder could not be scheduled</string>
+  <string name="event_updated">Event Updated</string>
+  <string name="event_added">Event Added</string>
+  <string name="event_deleted">Event Deleted</string>
+  <string name="delete_event_title">Delete event?</string>
+  <string name="delete_event_message">Delete “%1$s”?</string>
+  <string name="delete">Delete</string>
+  <string name="cancel">Cancel</string>
+  <string name="event_delete_failed">Unable to delete event</string>
+  <string name="reminder_enabled">Reminder enabled</string>
+  <string name="reminder_disabled">Reminder disabled</string>
+  <string name="edit_event_accessibility">Edit %1$s</string>
+  <string name="delete_event_accessibility">Delete %1$s</string>
+  <string name="sms_reminder_default">You have an event today.</string>
+  <string name="sms_reminder_message">PunctuOwlity reminder: %1$s</string>
+  <string name="case_study">Case Study</string>
+  <string name="articles">Articles</string>
+  <string name="error_password_too_short">Password must be at least 8 characters.</string>
+    <string name="error_login_rate_limited">Too many sign-in attempts. Try again in one minute.</string>
+</resources>

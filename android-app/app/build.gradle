@@ -1,0 +1,80 @@
+/*                                                                              
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /build.gradle                                                         *
+ * Purpose: Configures Android SDK targets, Java compatibility, build types,   *
+ *          and app dependencies.                                              *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+ */                                                                             
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.alyshapursley.punctuowlity'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.alyshapursley.punctuowlity"
+        minSdk 21
+        targetSdk 35
+        versionCode 5
+        versionName "1.0.4"
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+    implementation libs.gridlayout
+    implementation libs.cardview
+
+    testImplementation libs.junit
+}
+
+// Package the repository-root web interface, with native-only overrides.
+// The generated directory is build output, not a second maintained web project.
+def webRoot = rootProject.projectDir.parentFile
+def webOverrides = file('src/main/web-overrides')
+def generatedWebAssets = layout.buildDirectory.dir('generated/sharedWebAssets')
+def prepareWebAssets = tasks.register('prepareWebAssets', Sync) {
+    into(generatedWebAssets)
+    into('project-content') {
+        from(webRoot) {
+            include 'index.html', '404.html', 'assets/**', 'licenses/**', 'pages/**', 'scripts/**', 'styles/**'
+            // The native versions of these files must win over their browser counterparts.
+            exclude { details -> new File(webOverrides, details.relativePath.pathString).isFile() }
+        }
+        from(webOverrides)
+    }
+    doFirst {
+        if (!new File(webRoot, 'index.html').isFile()) {
+            throw new GradleException('Build from the complete PunctuOwlity repository; root web assets are required.')
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(generatedWebAssets)
+tasks.named('preBuild').configure { dependsOn(prepareWebAssets) }
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn(prepareWebAssets)
+    }
+}

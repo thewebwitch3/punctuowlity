@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /sms.html                                                             *
+ * Purpose: Collects the browser reminder preference; does not send text       *
+ *          messages.                                                          *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->
+<html lang="en">
+<head>
+<meta content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<meta charset="utf-8"/>
+<meta content="Alysha Pursley" name="author"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SMS Reminders | PunctuOwlity</title>
+<link href="../styles/shared.css" rel="stylesheet"/>
+<link href="../styles/components/buttons.css" rel="stylesheet"/>
+<link href="../styles/components/forms.css" rel="stylesheet"/>
+<link href="../styles/pages/sms.css" rel="stylesheet"/>
+<meta content="Choose whether the Android application may send SMS reminders." name="description"/>
+<meta content="#2F3653" name="theme-color"/>
+</head>
+<body data-page="sms">
+<a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+<header class="topbar" data-topbar="">
+</header>
+<main class="sms-page" id="main-content">
+<h1 class="sr-only">SMS reminder preference</h1>
+<div class="logo">
+<img alt="PunctuOwlity Event Tracking" height="169" src="../assets/punctuowlity-logo.png" width="260"/>
+</div>
+<p class="permission">Would you like to enable SMS reminders for your events? Android permission and a valid phone number are required. Reminders depend on device and carrier availability.</p>
+
+<label class="welcome-phone" for="welcomePhone">
+        Phone number (optional)
+        <input autocomplete="tel" id="welcomePhone" inputmode="tel" maxlength="30" placeholder="Add a phone number" type="tel"/>
+<small>A phone number is required to enable SMS reminders.</small>
+</label>
+<button class="button turquoise sms-choice" data-sms="allowed" type="button">Enable SMS Reminders</button>
+<button class="button coral sms-choice" data-sms="denied" type="button">
+        No, thanks
+      </button>
+</main>
+<script src="../scripts/core/core.js"></script>
+<script src="../scripts/core/account-storage.js"></script>
+<script src="../scripts/components/icons.js"></script>
+<script src="../scripts/components/topbar.js"></script>
+<script src="../scripts/pages/sms-page.js"></script>
+<script src="../scripts/core/bootstrap.js"></script>
+<footer aria-label="Project information" class="site-footer">
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+<a href="licenses.html">Licenses &amp; Attribution</a>
+</footer>
+</body>
+</html>
