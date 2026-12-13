@@ -1,0 +1,135 @@
+name: Import Project ZIP
+on:
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: ZIP filename at repository root
+        required: true
+        default: project.zip
+        type: string
+      mode:
+        description: Merge or replace project files
+        type: choice
+        options: [merge, replace]
+        default: merge
+      root:
+        description: Remove a single enclosing folder (auto), or keep archive paths
+        type: choice
+        options: [auto, keep]
+        default: auto
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ZIP_IMPORT_TOKEN || github.token }}
+      - name: Validate and import archive
+        env:
+          ARCHIVE: ${{ inputs.archive }}
+          MODE: ${{ inputs.mode }}
+          ROOT_MODE: ${{ inputs.root }}
+          HAS_PAT: ${{ secrets.ZIP_IMPORT_TOKEN != '' }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, shutil, stat, subprocess, tempfile, zipfile
+          from pathlib import Path, PurePosixPath
+          root = Path.cwd()
+          archive = os.environ['ARCHIVE']
+          mode = os.environ['MODE']
+          protected = '.github/workflows/import-project.yml'
+          if Path(archive).name != archive or not archive.lower().endswith('.zip') or '\\' in archive:
+              raise SystemExit('Enter a ZIP filename at repository root.')
+          source = root / archive
+          if not source.is_file() or source.is_symlink():
+              raise SystemExit('ZIP not found at repository root.')
+          with tempfile.TemporaryDirectory() as tmp:
+              stage = Path(tmp)
+              with zipfile.ZipFile(source) as z:
+                  entries = []
+                  seen = set()
+                  total = 0
+                  for item in z.infolist():
+                      name = item.filename
+                      p = PurePosixPath(name)
+                      if p.is_absolute() or '\\' in name or ':' in name or '..' in p.parts or any(x.lower() == '.git' for x in p.parts):
+                          raise SystemExit(f'Unsafe ZIP path: {name!r}')
+                      if not p.parts or '__MACOSX' in p.parts or p.name == '.DS_Store':
+                          continue
+                      kind = stat.S_IFMT(item.external_attr >> 16)
+                      if kind not in (0, stat.S_IFREG, stat.S_IFDIR):
+                          raise SystemExit(f'Unsupported ZIP entry: {name!r}')
+                      if item.is_dir():
+                          continue
+                      total += item.file_size
+                      if item.file_size >= 100 * 1024**2 or total > 1024**3 or len(entries) >= 50000:
+                          raise SystemExit('Archive exceeds importer safety limits.')
+                      entries.append((item, p))
+                  if not entries:
+                      raise SystemExit('Archive has no project files.')
+                  strip = os.environ['ROOT_MODE'] == 'auto' and all(len(p.parts) > 1 for _, p in entries) and len({p.parts[0] for _, p in entries}) == 1
+                  for item, p in entries:
+                      if strip:
+                          p = PurePosixPath(*p.parts[1:])
+                      key = p.as_posix()
+                      if key in (protected, archive):
+                          continue
+                      if key.casefold() in seen:
+                          raise SystemExit(f'Duplicate archive path: {key}')
+                      seen.add(key.casefold())
+                      dest = stage.joinpath(*p.parts)
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(item) as src, dest.open('xb') as out:
+                          shutil.copyfileobj(src, out)
+                      dest.chmod(0o755 if (item.external_attr >> 16) & 0o111 or dest.name == 'gradlew' else 0o644)
+              if not seen:
+                  raise SystemExit('No importable files.')
+              # Refuse symlinks in the existing checkout to avoid writing outside it.
+              for p in root.rglob('*'):
+                  if '.git' not in p.relative_to(root).parts and p.is_symlink():
+                      raise SystemExit(f'Existing symlink requires manual review: {p.relative_to(root)}')
+              workflows = root / '.github/workflows'
+              incoming = stage / '.github/workflows'
+              if os.environ['HAS_PAT'] != 'true':
+                  existing = {p.relative_to(workflows): p.read_bytes() for p in workflows.rglob('*') if p.is_file() and p.relative_to(root).as_posix() != protected}
+                  new = {p.relative_to(incoming): p.read_bytes() for p in incoming.rglob('*') if p.is_file()}
+                  if any(existing.get(k) != v for k,v in new.items()) or (mode == 'replace' and existing.keys() - new.keys()):
+                      raise SystemExit('Workflow changes require ZIP_IMPORT_TOKEN with Contents and Workflows write permissions.')
+              if mode == 'replace':
+                  # Remove tracked files only; preserve the importer and Git metadata.
+                  tracked = subprocess.check_output(['git','ls-files','-z']).split(b'\0')
+                  for raw in tracked:
+                      if not raw: continue
+                      name = os.fsdecode(raw)
+                      if name == protected: continue
+                      p = root / name
+                      if p.is_file(): p.unlink()
+                  for p in sorted(root.rglob('*'), key=lambda x: len(x.parts), reverse=True):
+                      if '.git' not in p.relative_to(root).parts and p.is_dir():
+                          try: p.rmdir()
+                          except OSError: pass
+              else:
+                  source.unlink()
+              shutil.copytree(stage, root, dirs_exist_ok=True)
+          PY
+      - name: Commit to review branch
+        shell: bash
+        env:
+          BASE: ${{ github.ref_name }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="zip-import/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to import.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m 'Import project ZIP'
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Review and merge: %s/%s/compare/%s...%s?expand=1\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BASE" "$branch" >> "$GITHUB_STEP_SUMMARY"
