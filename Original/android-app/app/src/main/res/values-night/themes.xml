@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /themes.xml                                                           *
+ * Purpose: Defines native Android theme colors and component styling.         *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->                                                                             
+
+<resources>
+  <!-- Base application theme. -->
+  <style name="Base.Theme.PunctuOwlityEventTracker" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Customize your dark theme here. -->
+    <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+  </style>
+</resources>

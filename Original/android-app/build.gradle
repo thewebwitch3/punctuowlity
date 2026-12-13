@@ -1,0 +1,15 @@
+/*                                                                              
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /build.gradle                                                         *
+ * Purpose: Defines Gradle plugins and build dependencies for the Android      *
+ *          project.                                                           *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+ */                                                                             
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+}

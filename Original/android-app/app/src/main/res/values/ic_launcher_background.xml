@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /ic_launcher_background.xml                                           *
+ * Purpose: Defines the launcher icon background color.                        *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->                                                                             
+
+<resources>
+  <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

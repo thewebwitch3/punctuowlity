@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /backup_rules.xml                                                     *
+ * Purpose: Controls legacy Android backup inclusion and exclusion.            *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->                                                                             
+
+<full-backup-content>
+  <!-- Account, event, and session data stay on the device. -->
+  <exclude domain="database" path="."/>
+  <exclude domain="sharedpref" path="."/>
+</full-backup-content>
