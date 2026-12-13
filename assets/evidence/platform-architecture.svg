@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img" aria-labelledby="title desc">
+<title id="title">Shared interface, independent platform services</title><desc id="desc">The shared HTML CSS and JavaScript interface connects in the browser to local storage and a page-load notification check; in Android it runs inside ProjectContentActivity and connects through NativeBridge to SQLite and the alarm and SMS services.</desc>
+<rect width="760" height="450" rx="18" fill="#f0f5fa"/><g font-family="Arial,sans-serif" fill="#0B0B5E" text-anchor="middle">
+<rect x="130" y="20" width="500" height="64" rx="12" fill="#0B0B5E"/><text x="380" y="46" font-size="22" font-weight="700" fill="white">Shared application interface</text><text x="380" y="68" font-size="16" fill="white">HTML · CSS · JavaScript</text>
+<path d="M380 84 V105 H190 V126 M380 105 H570 V126" fill="none" stroke="#0B0B5E" stroke-width="3"/><path d="M183 119 L190 129 197 119 M563 119 L570 129 577 119" fill="none" stroke="#0B0B5E" stroke-width="3"/>
+<rect x="25" y="130" width="330" height="286" rx="14" fill="white" stroke="#0B0B5E" stroke-width="2"/><rect x="405" y="130" width="330" height="286" rx="14" fill="white" stroke="#0B0B5E" stroke-width="2"/>
+<path d="M25 144 Q25 130 39 130 H341 Q355 130 355 144 V180 H25 Z" fill="#2FC7C9"/><path d="M405 144 Q405 130 419 130 H721 Q735 130 735 144 V180 H405 Z" fill="#F1575D"/>
+<text x="190" y="161" font-weight="700" font-size="22">Browser</text><text x="570" y="161" font-weight="700" font-size="22">Android app</text>
+<text x="190" y="210" font-weight="700" font-size="18">Page controllers + core.js</text><text x="190" y="233" font-size="15">Browser account and event logic</text>
+<text x="570" y="210" font-weight="700" font-size="18">ProjectContentActivity</text><text x="570" y="233" font-size="15">Restricted local WebView</text>
+<path d="M190 246 V262 M570 246 V262" stroke="#0B0B5E" stroke-width="2"/>
+<rect x="48" y="263" width="284" height="52" rx="8" fill="#e4f7f7"/><rect x="428" y="263" width="284" height="52" rx="8" fill="#fce7e8"/>
+<text x="190" y="285" font-weight="700" font-size="17">localStorage / sessionStorage</text><text x="190" y="304" font-size="14">Independent local account data</text><text x="570" y="285" font-weight="700" font-size="17">NativeBridge</text><text x="570" y="304" font-size="14">Session and ownership checks</text>
+<rect x="48" y="333" width="284" height="62" rx="8" fill="#eaf1f7"/><rect x="428" y="333" width="136" height="62" rx="8" fill="#eaf1f7"/><rect x="576" y="333" width="136" height="62" rx="8" fill="#eaf1f7"/>
+<path d="M570 315 V324 H496 V333 M570 324 H644 V333" fill="none" stroke="#0B0B5E" stroke-width="2"/>
+<text x="190" y="357" font-size="17" font-weight="700">Notification API</text><text x="190" y="378" font-size="14">Check on event-list initialization</text><text x="496" y="355" font-size="17" font-weight="700">SQLite</text><text x="496" y="377" font-size="13">DatabaseHelper</text><text x="644" y="355" font-size="16" font-weight="700">Alarm + SMS</text><text x="644" y="377" font-size="13">Native services</text>
+<text x="380" y="438" font-size="15" font-weight="700">No shared database or cross-platform synchronization</text></g></svg>

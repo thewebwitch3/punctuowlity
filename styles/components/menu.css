@@ -1,0 +1,122 @@
+/*                                                                              
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /menu.css                                                             *
+ * Purpose: Styles the overflow menu and its positioning.                      *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+ */                                                                             
+
+/* One dropdown appearance for application and writing navigation. */
+.topbar-menu,
+.w-menu {
+  position: relative;
+}
+
+.topbar-menu {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  z-index: 100;
+}
+
+.menu-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #0b0b5e;
+  cursor: pointer;
+  transition: background .2s, scale .2s;
+}
+
+.menu-button:hover,
+.menu-button[aria-expanded="true"],
+.w-menu[open] summary {
+  background: #ffffff40;
+}
+
+.menu-button:active { scale: .95; }
+.w-menu summary { list-style: none; }
+.w-menu summary::-webkit-details-marker { display: none; }
+
+/* Match the icon to the actual expanded state of either menu. */
+.menu-icon-open { display: none; }
+.menu-button[aria-expanded="true"] .menu-icon-closed,
+.w-menu[open] summary .menu-icon-closed { display: none; }
+.menu-button[aria-expanded="true"] .menu-icon-open,
+.w-menu[open] summary .menu-icon-open { display: inline; }
+
+.menu-panel,
+.w-menu nav {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  width: max-content;
+  min-width: min(200px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  background: white;
+  color: #0b0b5e;
+  border: 2px solid #0b0b5e;
+  border-radius: 9px;
+  box-shadow: 4px 4px #0b0b5e;
+  font-family: 'Cormorant Infant', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.menu-panel[hidden],
+.w-menu:not([open]) nav { display: none; }
+
+.topbar-menu.open .menu-panel:not([hidden]),
+.w-menu[open] nav { display: grid; }
+
+.menu-panel :is(a, button),
+.owl-page .w-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-panel :is(a, button):hover,
+.owl-page .w-menu nav a:hover { background: #edf7fb; }
+
+.menu-panel :is(a, button):focus-visible,
+.owl-page .w-menu nav a:focus-visible {
+  outline: 3px solid #0b0b5e;
+  outline-offset: -3px;
+}
+
+.menu-button svg,
+.menu-panel svg,
+.w-menu nav svg {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button { transition: none; }
+  .menu-button:active { scale: 1; }
+}

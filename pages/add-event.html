@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<!--                                                                            
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /add-event.html                                                       *
+ * Purpose: Presents the shared add/edit event form.                           *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+-->
+<html lang="en">
+<head>
+<meta content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<meta charset="utf-8"/>
+<meta content="Alysha Pursley" name="author"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Add/Edit An Event | PunctuOwlity</title>
+<link href="../styles/shared.css" rel="stylesheet"/>
+<link href="../styles/components/buttons.css" rel="stylesheet"/>
+<link href="../styles/components/feedback.css" rel="stylesheet"/>
+<link href="../styles/pages/add-event.css" rel="stylesheet"/>
+<meta content="Add or edit a PunctuOwlity event with its date, time, category, and optional reminder setting." name="description"/>
+<meta content="#2F3653" name="theme-color"/>
+</head>
+<body data-page="add">
+<a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+<header class="topbar" data-topbar="">
+</header>
+<main class="event-form-page" id="main-content">
+<h1>
+        Add/Edit An Event
+      </h1>
+<form id="eventForm">
+<label class="plain-field">
+<span class="sr-only">
+            Event title
+          </span>
+<input id="eventTitle" maxlength="120" placeholder="Enter event title" required=""/>
+</label>
+<label class="plain-field">
+<span class="field-label">
+            Event date
+          </span>
+<span class="picker-field">
+<input aria-label="Event date" id="eventDate" required="" type="date"/>
+<span aria-hidden="true" class="picker-display" id="eventDateDisplay">Choose a date</span>
+<span aria-hidden="true" class="picker-symbol">▦</span>
+</span>
+</label>
+<label class="plain-field">
+<span class="field-label">
+            Event time
+          </span>
+<span class="picker-field">
+<input aria-label="Event time" id="eventTime" required="" type="time"/>
+<span aria-hidden="true" class="picker-display" id="eventTimeDisplay">Choose a time</span>
+<span aria-hidden="true" class="picker-symbol">◷</span>
+</span>
+</label>
+<label class="plain-field">
+<span class="sr-only">
+            Event category
+          </span>
+<select id="eventCategory">
+<option value="general">
+              General
+            </option>
+<option value="birthday">
+              Birthday
+            </option>
+<option value="appointment">
+              Appointment
+            </option>
+<option value="trip">
+              Trip
+            </option>
+</select>
+</label>
+<label class="switch-row">
+<span>
+            Would you like to be reminded of this event?
+          </span>
+<input id="eventAlert" role="switch" type="checkbox"/>
+</label>
+<button class="button turquoise" type="submit">
+          Save Event
+        </button>
+</form>
+</main>
+<script src="../scripts/core/core.js"></script>
+<script src="../scripts/core/account-storage.js"></script>
+<script src="../scripts/components/icons.js"></script>
+<script src="../scripts/components/topbar.js"></script>
+<script src="../scripts/components/feedback.js"></script>
+<script src="../scripts/pages/event-form-page.js"></script>
+<script src="../scripts/core/bootstrap.js"></script>
+<footer aria-label="Project information" class="site-footer">
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+<a href="licenses.html">Licenses &amp; Attribution</a>
+</footer>
+</body>
+</html>

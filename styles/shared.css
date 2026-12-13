@@ -1,0 +1,25 @@
+/*                                                                              
+ *******************************************************************************
+ * PunctuOwlity —                                                              *
+ * File: /shared.css                                                           *
+ * Purpose: Composes common browser stylesheets so every page uses the same    *
+ *          visual foundation.                                                 *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE.txt                                       *
+ *******************************************************************************
+ */                                                                             
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@500;600;700;800&display=swap');
+
+@import url('base.css');
+
+@import url('components/topbar.css');
+
+@import url('components/logo.css');
+
+@import url('components/icons.css');
+
+@import url('components/menu.css');
+
+@import url('pages/legal.css');
