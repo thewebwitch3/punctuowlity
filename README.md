@@ -31,7 +31,7 @@ Date: December 2026
    <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions">
 </p>
 
-<p><strong>PunctuOwlity is a native Android event-tracking application built with Java and SQLite. It features account creation, login, data storage, event management, and SMS reminders. A responsive, interactive browser demo allows visitors to explore its interface and experience its core functionality without an Android device or emulator.</strong></p>
+<p><strong>A native Android event-tracking application built with Java and SQLite. It features account creation, login, data storage, event management, and SMS reminders. A responsive, interactive browser demo allows visitors to explore its interface and experience its core functionality without an Android device or emulator.</strong></p>
 
 <p><a href="https://thewebwitch3.github.io/punctuowlity/">Open the live project</a> · <a href="../../">View the repository</a> · <a href="../../issues/new/choose">Report an issue or request an addition</a></p>
 
