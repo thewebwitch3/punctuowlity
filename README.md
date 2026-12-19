@@ -744,6 +744,6 @@ The application, original project contributions, branding and publications are b
 
 ***Made with ❤️ and a bit of 🪄.***
 <br>
-**©️ 2026 Alysha Pursley. All Rights Reserved.**
+**©️ 2026 Alysha Pursley (The Web Witch). All Rights Reserved.**
 
 </div>
